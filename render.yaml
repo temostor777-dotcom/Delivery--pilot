@@ -1,0 +1,17 @@
+# إعدادات النشر على Render (الخطة المجانية).
+# لو رفعت الملفات التلاتة على GitHub واستخدمت "New → Blueprint"،
+# ريندر هيقرا الملف ده ويظبط كل حاجة لوحده، ومش هتحتاج تكتب أي إعداد في اللوحة.
+services:
+  - type: web
+    name: delivery-pilot-t7k9
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.24.0
